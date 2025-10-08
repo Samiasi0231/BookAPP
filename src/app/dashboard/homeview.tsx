@@ -25,7 +25,7 @@ const BOOK_ITEMS = [
 const PRIMARY_GREEN = "#4CAF50";
 
 const HomeView = () => (
-  <Box className="md:p-8 bg-gray-50 min-h-full">
+  <Box className="md:p-8 bg-[#F6F7FB] min-h-full">
     {/* Title (keep only one) */}
 <Box className="hidden md:flex items-center mb-10">
   <BookIcon className="text-xl text-green-600 mr-2" />
@@ -44,7 +44,7 @@ const HomeView = () => (
         <Box
           key={item.id}
           // 👇 flex-col on desktop, flex-row on mobile
-          className="group overflow-hidden rounded-xl bg-white transition duration-300 cursor-pointer flex flex-row md:flex-col justify-between p-4"
+          className="group overflow-hidden rounded-xl bg-[#FFFFFF] transition duration-300 cursor-pointer flex flex-row md:flex-col justify-between p-4"
         >
           {/* Image */}
           <Box className="flex-1 flex items-center justify-center p-2 md:p-4">

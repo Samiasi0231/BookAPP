@@ -17,7 +17,7 @@ export default function DashboardPage() {
   const [isDrawerOpen, setDrawerOpen] = useState(false);
 
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
+ const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const renderContent = () => {
     switch (activeContent) {
@@ -25,9 +25,9 @@ export default function DashboardPage() {
         return <HomeView />;
         case "message":
         return <MessageView />;
-         case "signone":
+         case "SignoneView":
         return <SignoneView/>;
-         case "signtwo":
+         case "SigntwoView":
         return <SigntwoView />;
       default:
         return (
@@ -39,7 +39,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <Box className="flex min-h-screen bg-gray-50">
+    <Box className="flex min-h-screen bg-[#F6F7FB]">
       {/* Sidebar */}
       <Sidebar
         activeItem={isMobile ? (isDrawerOpen ? "drawer_open" : activeContent) : activeContent}
@@ -54,7 +54,7 @@ export default function DashboardPage() {
       {/* Main Content */}
       <Box
         className="flex-1 flex flex-col transition-all"
-        style={{ marginLeft: isMobile ? 0 : SIDEBAR_WIDTH }}
+        style={{ marginLeft: !isMobile && window.innerWidth >= 1024 ? SIDEBAR_WIDTH : 0 }}
       >
         {/* Mobile Header */}
         {isMobile && (

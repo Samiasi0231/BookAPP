@@ -1,84 +1,141 @@
 
-import React from 'react';
-import Button from '@mui/material/Button';
+import React, { useMemo, useState } from 'react';
 import IconButton from '@mui/material/IconButton';
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import CloseIcon from '@mui/icons-material/Close';
+import { ArrowDropDown } from "@mui/icons-material";
+import { Box, Button, Typography } from "@mui/material";
 
+const currentData = {
+  sectionTitle: "Section 1.0",
+  bookTitle: "From The Messenger",
+  currentPage: 2,
+  totalPages: 40,
+};
 
-export default function ResponsiveReader({ selectedIndex = 2 }) {
+const tocData = [
+  { id: "1.0", title: "Section 1.0", subtitle: "From The Messenger" },
+  { id: "1.1", title: "Section 1.1", subtitle: "Content" },
+  { id: "2.0", title: "Section 2.0", subtitle: "About This Message" },
+  { id: "3.0", title: "Section 3.0", subtitle: "The Last Message From God" },
+  { id: "3.1", title: "Section 3.1", subtitle: "Message No. 1" },
+  { id: "3.2", title: "Section 3.2", subtitle: "Message No. 2" },
+];
+
+export default function MessageView({ selectedIndex = 2 }) {
+  const { sectionTitle, bookTitle, currentPage, totalPages } = currentData;
+  const [isTocOpen, setIsTocOpen] = useState(false);
+
+  const progressPercentage = useMemo(() => {
+    if (totalPages === 0) return 0;
+    const percentage = (currentPage / totalPages) * 100;
+    return Math.min(100, Math.max(0, percentage)); 
+  }, [currentPage, totalPages]);
+
+  const progressBarWidth = `${progressPercentage}%`;
+  const knobPosition = `${progressPercentage}%`;
+
+  const currentSectionId = sectionTitle.split(" ")[1];
+  const arrowRotationClass = isTocOpen ? "rotate-180" : "rotate-0";
+
+  const handleTocToggle = () => setIsTocOpen((prev) => !prev);
+  const handleCloseToc = () => setIsTocOpen(false);
+
   return (
-   
-      <main className="flex-1 p-4 md:p-8">
-        <div className="max-w-[940px] mx-auto">
-            {/* Document frame */}
-            <div className="bg-white border border-gray-200 shadow-sm rounded-sm
-                            relative px-6 py-8 md:px-10 md:py-16 flex flex-col items-center
-                            min-h-[70vh] md:min-h-[78vh]">
-              {/* Mobile-only close button top-right */}
-              <div className="md:hidden absolute top-3 right-3">
-                <IconButton size="small" className="bg-white shadow">
-                  <CloseIcon fontSize="small" />
-                </IconButton>
-              </div>
-
-              {/* tiny top header */}
-              <div className="w-full text-center text-xs text-gray-400 mb-8 md:mb-12">
-                The Last Message From God
-              </div>
-
-              {/* Centered content area */}
-              <div className="w-full flex-1 flex flex-col items-center justify-center">
-                <h3 className="text-sm md:text-base font-semibold mb-2">SECTION ONE</h3>
-                <p className="text-sm md:text-base italic mb-8">From The Messenger</p>
-
-                <Button
-                  variant="contained"
-                  className="bg-[#3f913c] hover:bg-[#378032] rounded-full px-8 py-2 normal-case shadow-none"
-                >
-                  Continue Reading
-                </Button>
-              </div>
-
-              {/* Bottom toolbar (inside frame) */}
-              <div className="w-full mt-8 border-t border-gray-200 pt-3">
-                <div className="flex items-center justify-between gap-4">
-                  {/* left: section title (compact on mobile) */}
-                  <div className="flex flex-col">
-                    <div className="text-sm">Section 1.0</div>
-                    <div className="text-xs text-gray-500 hidden md:block">From The Messenger</div>
-                    <div className="text-xs text-gray-500 md:hidden">From The Messenger</div>
-                  </div>
-
-                  {/* progress bar area */}
-                  <div className="flex-1 px-3 md:px-6">
-                    <div className="relative">
-                      <div className="w-full bg-gray-200 h-3 rounded-full" />
-                      <div className="absolute left-0 top-0 h-3 rounded-full w-1/5 bg-[#3f913c]" />
-                      {/* knob at 20% */}
-                      <div className="absolute left-[20%] top-1/2 -translate-y-1/2 -translate-x-1/2">
-                        <div className="w-3 h-3 rounded-full bg-[#3f913c] border-2 border-white shadow" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* right: counter + next */}
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <div className="hidden md:block">2 of 40</div>
-                    <div className="md:hidden text-xs">2 of 40</div>
-                    <IconButton size="small" className="p-1">
-                      <ArrowForwardIosIcon fontSize="small" />
-                    </IconButton>
-                  </div>
-                </div>
-              </div>
-            </div>
-          
-
-          {/* small measurement label as in screenshot (optional) */}
-          <div className="mt-2 text-center text-xs text-blue-500 hidden md:block">897 × 804</div>
+    <Box className="bg-[#FFFFFF] min-h-full">
+      <div className="relative py-8 md:px-10 md:py-16 flex flex-col items-center min-h-[70vh] md:min-h-[78vh]">
+        {/* Mobile-only close button top-right */}
+        <div className="md:hidden absolute top-3 right-3">
+          <IconButton size="small" className="bg-white shadow">
+            <CloseIcon fontSize="small" />
+          </IconButton>
         </div>
-      </main>
-  
+
+        {/* tiny top header */}
+        <div className="w-full text-center text-xs text-gray-400 mb-20 md:mb-12 font-serif tracking-wide">
+          The Last Message From God
+        </div>
+
+        {/* Centered content area */}
+        <div className="w-full flex-1 flex flex-col items-center justify-center text-center mt-24 ">
+          <h3 className="text-xl md:text-2xl text-gray-800 font-serif font-bold mb-2 tracking-widest">SECTION ONE</h3>
+          <p className="text-lg md:text-xl text-gray-700 italic mb-12 font-serif">From The Messenger</p>
+
+          <Button
+            variant="contained"
+            sx={{ borderRadius: "9999px" }}
+            className="bg-[#3f913c] hover:bg-[#378032] px-10  shadow-lg hover:shadow-xl transition-all duration-200 text-lg font-semibold normal-case"
+          >
+            Continue Reading
+          </Button>
+        </div>
+
+        {/* Bottom toolbar */}
+        <Box className="w-full mt-10">
+          <Box className="w-full bg-gray-100 rounded-full py-3 px-4 md:px-8 flex items-center justify-between gap-4"
+               sx={{ boxShadow: "inset 0 1px 2px rgba(0,0,0,0.05)" }}>
+            {/* LEFT: Section title and book title */}
+            <button
+              onClick={handleTocToggle}
+              aria-expanded={isTocOpen}
+              aria-controls="section-menu"
+              className="flex flex-col flex-shrink-0 min-w-0 pr-2 text-left"
+            >
+              <Typography className={`text-sm text-gray-500 font-semibold truncate flex items-center ${arrowRotationClass}`}>
+                {sectionTitle} <ArrowDropDown className={`ml-1 transition-transform ${arrowRotationClass}`} />
+              </Typography>
+              <Typography className="text-xs text-gray-500 truncate">{bookTitle}</Typography>
+            </button>
+
+            {/* RIGHT: Counter + Progress */}
+            <Box className="flex flex-col items-end flex-shrink-0 gap-1 flex-1 px-3 md:px-6">
+              <Box className="flex items-center justify-end gap-2 text-sm text-gray-600 w-full">
+                <Typography className="tabular-nums font-medium text-sm md:text-base">
+                  {currentPage} of {totalPages} <ArrowDropDown />
+                </Typography>
+              </Box>
+
+              <Box className="relative w-30">
+                <Box className="w-full bg-[#FFFFFF] h-2 rounded-full" />
+                <Box
+                  className="absolute left-0 top-0 h-2 rounded-full bg-[#3f913c] transition-all duration-700 ease-out"
+                  style={{ width: progressBarWidth }}
+                />
+                <Box
+                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2"
+                  style={{ left: knobPosition }}
+                >
+                  <Box className="w-2.5 h-2.5 rounded-full bg-[#3f913c] border-2 border-white shadow" />
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+
+          {/* TOC Dropdown */}
+          {isTocOpen && (
+            <div className="absolute bottom-20 left-4 z-20 w-64 bg-white rounded-xl shadow-2xl p-4 border border-gray-100 max-h-[70vh] overflow-y-auto">
+              {tocData.map((item) => (
+                <div
+                  key={item.id}
+                  onClick={handleCloseToc}
+                  className={`py-3 px-3 cursor-pointer rounded-lg transition-colors ${
+                    item.id === currentSectionId
+                      ? "bg-[#EEEDF9] border-l-4 border-indigo-600"
+                      : "hover:bg-gray-50"
+                  }`}
+                >
+                  <p className={`text-lg font-semibold ${item.id === currentSectionId ? "text-gray-900" : "text-gray-600"}`}>
+                    {item.title}
+                  </p>
+                  <p className={`text-sm ${item.id === currentSectionId ? "text-gray-700" : "text-gray-400"}`}>
+                    {item.subtitle}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </Box>
+      </div>
+    </Box>
   );
 }
+

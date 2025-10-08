@@ -24,19 +24,19 @@ const Sidebar: React.FC<SidebarProps> = ({
   const navItems = [
     { id: "home", label: "Home", icon: DashboardIcon },
     { id: "message", label: "The Message", icon: BookIcon },
-    { id: "sign1", label: "Sign No 1", icon: BookIcon },
-    { id: "sign2", label: "Sign No 2", icon: BookIcon },
+    { id: "SignoneView", label: "Sign No 1", icon: BookIcon },
+    { id: "SigntwoView", label: "Sign No 2", icon: BookIcon },
   ];
 
   const sidebarContent = (
-    <Box className="h-full w-64 bg-[#F6F7FB] shadow-xl flex flex-col justify-between">
+    <Box className="h-full w-64 bg-[#F6F7FB]  flex flex-col justify-between">
       {/* Logo */}
      <Box className="flex justify-center items-center p-6 border-b border-gray-100 relative">
   <Image
     src="/Rectangle (1).svg"
     alt="Logo"
-    width={100}
-    height={100}
+    width={80}
+    height={80}
   />
       
        {isMobile && (
@@ -68,14 +68,13 @@ const Sidebar: React.FC<SidebarProps> = ({
         <Image
           src="/Group 1723.svg"
           alt="Ad Placeholder"
-           width={40}         
-          height={40}
-          className="w-full h-auto object-cover rounded-lg shadow-md mb-4"
+           width={150}         
+          height={10}
         />
       </Box>
 
       {/* Profile */}
-      <Box className="p-4 border-t border-gray-100">
+      <Box className="p-4 border-t border-gray-100 text-green-500">
         <NavItem
           icon={SettingsIcon}
           label="Profile"
@@ -89,7 +88,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   if (!isMobile) {
     return (
       <Box
-        className="hidden lg:flex fixed top-0 left-0 h-screen"
+       className="hidden md:flex fixed top-0 left-0 h-screen"
         style={{ width: SIDEBAR_WIDTH }}
       >
         {sidebarContent}
