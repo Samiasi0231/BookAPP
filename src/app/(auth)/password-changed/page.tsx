@@ -3,8 +3,17 @@
 import * as React from "react";
 import { Box, Paper, Typography } from "@mui/material";
 import GreenButton from "@/components/greenbutton";
+import { PATHS } from "@/configs/constants/paths";
+import { useRouter } from "next/navigation";
 
 const PasswordChanged = () => {
+  const router = useRouter();
+
+  // 🔹 Navigate to login page when button is clicked
+  const handleLoginRedirect = () => {
+    router.push(PATHS.AUTH.login); // e.g. "/login"
+  };
+
   return (
     <Box className="flex min-h-screen bg-[#F4F7F7] items-center justify-center p-4">
       <Paper
@@ -28,14 +37,13 @@ const PasswordChanged = () => {
           Password changed successfully, you can <br /> login again with a new password.
         </Typography>
 
-       <Box className="mt-6 w-full flex justify-center">
-  <GreenButton>Login</GreenButton>
-</Box>
-
+        {/* Login Button */}
+        <Box className="mt-6 w-full flex justify-center">
+          <GreenButton onClick={handleLoginRedirect}>Login</GreenButton>
+        </Box>
       </Paper>
     </Box>
   );
 };
 
 export default PasswordChanged;
-

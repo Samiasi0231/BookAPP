@@ -1,9 +1,12 @@
-"use client";
+'use client';
 
 import * as React from "react";
-import { Box, Paper, Typography, TextField, Button, Link } from "@mui/material";
+import { Box, Paper, Typography, TextField, Link } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import GreenButton from '@/components/greenbutton';
+import { useRouter } from 'next/navigation';
+import { PATHS } from "@/configs/constants/paths";
+
 const OtpInput = styled(TextField)(({ theme }) => ({
   "& .MuiInputBase-root": {
     width: 50,
@@ -26,7 +29,8 @@ const OtpInput = styled(TextField)(({ theme }) => ({
   },
 }));
 
-const VerificationPage = () => {
+const VerificationEmail = () => {
+  const router = useRouter(); // ✅ enables navigation
   const [otp, setOtp] = React.useState(["", "", "", ""]);
 
   const handleChange = (value: string, index: number) => {
@@ -38,6 +42,18 @@ const VerificationPage = () => {
         const next = document.getElementById(`otp-${index + 1}`);
         next?.focus();
       }
+    }
+  };
+
+  // ✅ Handle Continue button click
+  const handleContinue = () => {
+    const isOtpComplete = otp.every((digit) => digit !== "");
+    if (isOtpComplete) {
+      // Here you could verify the OTP before redirecting
+      alert("Verification successful!");
+      router.push(PATHS.AUTH.login || '/login'); 
+    } else {
+      alert("Please enter the complete verification code.");
     }
   };
 
@@ -78,14 +94,17 @@ const VerificationPage = () => {
 
           <Typography variant="body2" className="text-gray-500 mb-6 text-sm">
             If you didn’t receive a code?{" "}
-            <Link href="#" underline="none" className="text-[#43933B] font-medium hover:underline">
+            <Link 
+             href={PATHS.AUTH.register || '/register'}
+            underline="none" className="text-[#43933B] font-medium hover:underline">
               Resend
             </Link>
           </Typography>
 
-        <GreenButton>
+          {/* ✅ Continue Button */}
+          <GreenButton onClick={handleContinue}>
             Continue
-        </GreenButton>
+          </GreenButton>
         </Box>
 
         {/* Right: Image */}
@@ -101,4 +120,4 @@ const VerificationPage = () => {
   );
 };
 
-export default VerificationPage;
+export default VerificationEmail;

@@ -3,16 +3,23 @@
 import * as React from 'react';
 import GreenButton from '@/components/greenbutton';
 import { Box, Paper, Typography } from '@mui/material';
-
+import { useRouter } from 'next/navigation'; 
+import { PATHS } from "@/configs/constants/paths";
 
 const ForgotPasswordPage = () => {
+  const router = useRouter(); 
+  const handleContinue = () => {
+    router.push(PATHS.AUTH.resetPassword || '/reset-password')
+  };
+
   return (
     <Box className="flex min-h-screen bg-gray-50 items-center justify-center p-4">
       <Paper
         elevation={10}
-        className="flex flex-col lg:flex-row w-full max-w-5xl rounded-2xl p-8 sm:p-12 md:p-16 shadow-2xl bg-[#F4F7F7] gap-6"
+        className="flex flex-col lg:flex-row w-full max-w-5xl rounded-2xl p-8 sm:p-12 md:p-16  bg-[#F4F7F7] gap-6"
       >
-        <Box className="flex-1 flex flex-col justify-center  rounded-2xl bg-[#FFFFFF] shadow-lg p-8 sm:p-10 ">
+        {/* Left: Content */}
+        <Box className="flex-1 flex flex-col justify-center rounded-2xl bg-[#FFFFFF] shadow-lg p-8 sm:p-10">
           <Typography variant="h5" component="h1" className="font-bold mb-2">
             Forgot Password
           </Typography>
@@ -20,13 +27,8 @@ const ForgotPasswordPage = () => {
             Select which contact details should we use to reset your <br /> password
           </Typography>
 
-
-          <Box className="border border-green-500 rounded-lg p-4 flex flex-col   gap-3 w-full max-w-xs mb-8">
-         <img
-              src="/Group.svg"
-              alt="Email Icon"
-              className="w-6 h-6"
-            /> 
+          <Box className="border border-green-500 rounded-lg p-4 flex flex-col gap-3 w-full max-w-xs mb-8">
+            <img src="/Group.svg" alt="Email Icon" className="w-6 h-6" />
             <Box className="text-left">
               <Typography variant="body1" className="font-semibold text-gray-800">
                 Email
@@ -37,7 +39,8 @@ const ForgotPasswordPage = () => {
             </Box>
           </Box>
 
-          <GreenButton>
+          {/* ✅ Navigate on click */}
+          <GreenButton onClick={handleContinue}>
             Continue
           </GreenButton>
         </Box>
