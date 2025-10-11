@@ -9,7 +9,9 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import BookIcon from "@mui/icons-material/Book";
-import SettingsIcon from "@mui/icons-material/Settings";
+import SettingsTwoToneIcon from '@mui/icons-material/SettingsTwoTone';
+
+
 import NavItem from "@/app/dashboard/components/navitems";
 import { SidebarProps } from "./types";
 import Image from "next/image";
@@ -76,7 +78,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       {/* Profile */}
       <Box className="p-4 border-t border-gray-100 text-green-500">
         <NavItem
-          icon={SettingsIcon}
+          icon={SettingsTwoToneIcon}
           label="Profile"
           isActive={activeItem === "profile"}
           onClick={() => setActiveItem("profile")}
